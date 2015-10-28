@@ -6,10 +6,10 @@ Mas há alguns detalhes à ser levados em consideração. Suas classes deverão 
 
 Para exemplificar o que foi dito, criaremos uma classe chamada Usuarios:
 
-`public class Usuarios extends RotLiteObject {
+`public class Usuarios extends RotLiteObject {`
 
-public Usuarios(Context context) {
-super(context, Usuarios.class);
-}
+`public Usuarios(Context context) {`
+`super(context, Usuarios.class);`
+`}`
 
-}`
+`}`
