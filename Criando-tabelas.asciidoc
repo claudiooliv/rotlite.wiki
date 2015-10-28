@@ -1,0 +1,80 @@
+Criar tabelas com a RotLite é extremamente fácil. Você precisa somente criar as classes correspondentes às tabelas que deseja, e... só.
+
+Mas há alguns detalhes à ser levados em consideração. Suas classes deverão estender a classe RotLiteObject, possuir um método construtor padrão de qualquer tabela da RotLite e um _annotation_ *@Table* onde definiremos o nome da tabela e, quando necessário, outros parâmetros (assunto que iremos abordar em outra página).
+
+## Criando uma tabela
+
+Para exemplificar o que foi dito, criaremos uma classe chamada Usuarios:
+
+[source,java]
+----
+@Table(name = "usuarios")
+public class Usuarios extends RotLiteObject {
+
+    public Usuarios(Context context) {
+        super(context, Usuarios.class);
+    }
+
+}
+----
+
+## Inserindo dados numa tabela
+
+Se criar uma tabela é fácil, inserir dados à ela é tão fácil quanto. Para este exemplo, usaremos o método *saveLocal()* para salvar os dados do usuário, porém existe outros métodos para salvar os dados na tabela, assunto que iremos abordar em outra página. 
+
+Veja então como salvar um usuário em sua base de dados local:
+
+[source,java]
+----
+Usuarios user = new Usuarios(getApplicationContext());
+user.put("nome", "Joselito");
+user.put("idade", 22);
+user.put("conta_premium", false);
+try {
+    user.saveLocal(); //Usuário salvo com sucesso!
+} catch (Exception e) {
+    e.printStackTrace(); //Ops... ocorreu um erro.
+}
+----
+
+## Atualizando um (ou mais) registro(s) salvo(s)
+
+A atualização de um dado existente numa tabela deve ser feita assim que obtermos este registro, ou seja, para que possamos atualizar um registro do banco precisamos executar uma query que irá retorná-lo, assim:
+
+[source,java]
+----
+Usuarios users = new Usuarios(getApplicationContext());
+users.where("idade = 22");
+try {
+    List<Usuarios> getUsers = users.find();
+    for (Usuarios user : getUsers) {
+        user.put("idade", 23); //Atualizando a idade de todos os usuários que possuir 22 anos
+        if (user.update()) {
+            Log.v("RotLite", "Idade do usuário atualizada! Dados do usuário: " + user.jsonString());
+        }else{
+            Log.e("RotLite", "Usuário não atualizado! " + user.getId());
+        }
+    }
+} catch (RotLiteException e) {
+     e.printStackTrace();
+}
+----
+
+Você pode também atualizar um único registro, assim:
+
+(Aguardando refatoração da lib)
+
+## Removendo um (ou mais) registro(s) salvo(s)
+
+A remoção de registros de uma tabela funciona da mesma forma que a atualização (update), basta somente utilizar o comando *delete()*:
+
+[source,java]
+----
+    ...
+        if (user.delete()) {
+            //Usuário deletado!
+        }else{
+            //Erro ao remover usuário
+        }
+    ...
+----
