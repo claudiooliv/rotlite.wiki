@@ -1,3 +1,0 @@
-# RotLite Wiki
-
-Teste
