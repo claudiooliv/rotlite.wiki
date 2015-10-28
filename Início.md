@@ -1,0 +1,1 @@
+Aqui deverá conter o guia de instruções de como baixar a lib através do gradle.
