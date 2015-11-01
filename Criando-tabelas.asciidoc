@@ -53,10 +53,6 @@ Para atualizar um registro salvo no banco, precisamos apenas setar os valores à
     ...
 ----
 
-Você pode também atualizar um único registro, assim:
-
-(Aguardando refatoração da lib)
-
 ## Removendo um (ou mais) registro(s) salvo(s)
 
 A remoção de registros de uma tabela funciona da mesma forma que a atualização (update), basta somente utilizar o comando *delete()*:
