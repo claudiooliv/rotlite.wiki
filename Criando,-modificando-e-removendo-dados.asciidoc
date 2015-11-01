@@ -53,7 +53,7 @@ Para atualizar um registro salvo no banco, precisamos apenas setar os valores à
     ...
 ----
 
-## Removendo um (ou mais) registro(s) salvo(s)
+## Removendo um registro
 
 A remoção de registros de uma tabela funciona da mesma forma que a atualização (update), basta somente utilizar o comando *delete()*:
 
