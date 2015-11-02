@@ -44,6 +44,8 @@ public void onSuccess(Response response, Usuarios obj) {
 }
 ----
 
+A classe Response pertence ao OkHttpClient, leia a documentação neste link para mais informações: https://github.com/square/okhttp/wiki/Recipes
+
 ## Salvando dados na web, agora ou quando puder.
 
 A RotLite possui um sistema de sincronização de dados que permite que você salve seu dado local e na web, ao mesmo tempo. Porém, caso não seja possível salvar seu dado na web agora, a biblioteca fará isso para você assim que der.
