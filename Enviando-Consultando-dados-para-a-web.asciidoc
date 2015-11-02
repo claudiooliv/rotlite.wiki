@@ -1,0 +1,48 @@
+Uma das grandes vantagens em se trabalhar com a RotLite é a facilidade em salvar e obter os dados da web, da mesma forma como é feito com os dados locais.
+
+*(Obs: Antes de começar a salvar os seus dados na web, saiba como configurar seu web-service)*
+
+## Salvando dados na web, agora!
+
+Para salvar um registro na web, insira os dados no objeto com o método *put()* e, ao invés de usar o método *saveLocal()* para armazenar o dado, utilize o método *saveWeb()*:
+
+[source,java]
+----
+Usuarios user = new Usuarios(getApplicationContext());
+user.put("nome", "Joselito");
+user.put("idade", 22);
+user.put("conta_premium", false);
+user.saveWeb(new RotLiteSyncUploadCallback() {
+    @Override
+    public void onFailure(RotLiteException e) {
+        e.printStackTrace();
+    }
+
+    @Override
+    public void onSuccess(Response response, Usuarios obj) {
+
+    }
+});
+----
+
+### Tratando a resposta do servidor
+
+Caso o seu objeto for salvo com sucesso na web, o método *onSucess()* será chamado e, através dele, você decidirá o que acontecerá a seguir.
+
+A primeira coisa que aconselho à fazer é verificar se o servidor não retornou nenhuma mensagem de erro, caso tenha dado tudo certo poderemos ver os dados do objeto:
+
+[source,java]
+----
+@Override
+public void onSuccess(Response response, Usuarios obj) {
+    if (response.isSuccessful()) {
+        //Sucesso!
+        Log.v("RotLite", "Usuário salvo! Dados: " + obj.jsonString());
+    }else{
+        Log.e("RotLite", "Erro no servidor: " + response.message());
+    }
+}
+----
+
+## Salvando dados na web, agora ou quando puder.
+
