@@ -1,6 +1,6 @@
 Uma das grandes vantagens em se trabalhar com a RotLite é a facilidade em salvar e obter os dados da web, da mesma forma como é feito com os dados locais.
 
-*(Obs: Antes de começar a salvar os seus dados na web, saiba como configurar seu web-service)*
+*(Obs: Antes de começar a salvar os seus dados na web, leia o guia: Passo a passo para a sincronização de dados com RotLite)*
 
 ## Salvando dados na web, agora!
 
@@ -46,3 +46,33 @@ public void onSuccess(Response response, Usuarios obj) {
 
 ## Salvando dados na web, agora ou quando puder.
 
+A RotLite possui um sistema de sincronização de dados que permite que você salve seu dado local e na web, ao mesmo tempo. Porém, caso não seja possível salvar seu dado na web agora, a biblioteca fará isso para você assim que der.
+
+Para que isso seja possível, ao invés de usar o método *saveLocal()* ou *saveWeb()* para armazenar seus dados locais ou na web, utilize o método *save()*:
+
+[source,java]
+----
+user.save(new RotLiteSyncCallback<Usuarios>() {
+    @Override
+    public void onSuccessLocal(Usuarios usuario) {
+        //O usuário foi salvo com sucesso banco de dados local
+    }
+
+    @Override
+    public void onFailureLocal(RotLiteException e) {
+        //Houve um erro ao salvar o usuário no banco local
+    }
+
+    @Override
+    public void onSuccessCloud(Response response, Usuarios usuario) {
+        //O usuário foi salvo com sucesso na web
+    }
+
+    @Override
+    public void onFailureCloud(RotLiteException e) {
+        //Houve um erro ao salvar o usuário na web
+    }
+});
+----
+
+Em caso de falha ao salvar o dado na web, a sincronização de dados da RotLite (se configurada) irá salvar este dado posteriormente.
