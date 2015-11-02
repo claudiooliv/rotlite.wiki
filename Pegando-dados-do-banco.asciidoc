@@ -98,8 +98,10 @@ Quando você possuir o ID de um objeto específico e quiser obter todos os dados
 ----
 RotLiteQuery<Usuarios> findUsers = new RotLiteQuery<>(this, Usuarios.class);
 findUsers.getById("id-do-usuario");
+
+Usuario usuario;
 try {
-    findUsers.getFirst();
+    usuario = (Usuarios) findUsers.getFirst();
 } catch (RotLiteException e) {
     e.printStackTrace();
 }
