@@ -89,3 +89,18 @@ Podemos também recuperar os dados de usuários que tenham entre 20 e 40 anos:
 RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext, Usuarios.class);
 findUsers.where("idade >= 20 AND idade <= 40");
 ----
+
+## Retornando um objeto específico
+
+Quando você possuir o ID de um objeto específico e quiser obter todos os dados do mesmo, a forma mais prática de fazer isto é usando o método *getFirst()*:
+
+[source,java]
+----
+RotLiteQuery<Usuarios> findUsers = new RotLiteQuery<>(this, Usuarios.class);
+findUsers.getById("id-do-usuario");
+try {
+    findUsers.getFirst();
+} catch (RotLiteException e) {
+    e.printStackTrace();
+}
+----
