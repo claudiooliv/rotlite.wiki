@@ -18,3 +18,5 @@ Para funcionar a RotLite necessita que duas tag's sejam inseridas no AndroidMani
             android:value="http://endereco-do-webservice.com/" />
 </application>
 ----
+
+(aguradando update)
