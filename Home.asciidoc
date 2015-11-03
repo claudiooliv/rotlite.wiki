@@ -7,7 +7,7 @@ Atualmente existem alguns frameworks que tem em comum com a RotLite o objetivo d
 Confira algumas características da biblioteca:
 
 * Salva dados offline
-* Envia os dados offline para o seu web-service (online)
+* Envia os dados offline para o seu web-service
 * Possui sistema de sincronização automática dos dados
 * Não necessita de controle de versão do banco
 * Todos os dados das tabelas são criados dinamicamente, inclusive as colunas, que podem ser criadas durante qualquer momento da aplicação. (Não é necessário definir as colunas nos modelos)
