@@ -1,0 +1,17 @@
+RotLite é uma biblioteca open-source que torna mais fácil a vida de desenvolvedores Android quando o assunto é sincronização de dados.
+
+### Por que usar a RotLite?
+
+Atualmente existem alguns frameworks que tem em comum com a RotLite o objetivo de facilitar o trabalho na hora de salvar os dados no banco local do aplicativo usando SQLite, um destes casos é o ActiveDroid. 
+
+Confira algumas características da biblioteca:
+
+* Salva dados offline
+* Envia os dados offline para o seu web-service (online)
+* Possui sistema de sincronização automática dos dados
+* Não necessita de controle de versão do banco
+* Todos os dados das tabelas são criados dinamicamente, inclusive as colunas, que podem ser criadas durante qualquer momento da aplicação. (Não é necessário definir as colunas nos modelos)
+
+### Como funciona?
+
+(aguardando update)
