@@ -2,7 +2,7 @@ RotLite é uma biblioteca open-source que torna mais fácil a vida de desenvolve
 
 ### Por que usar a RotLite?
 
-Atualmente existem alguns frameworks que tem em comum com a RotLite o objetivo de facilitar o trabalho na hora de salvar os dados no banco local do aplicativo usando SQLite, um destes casos é o ActiveDroid. 
+Atualmente existem alguns frameworks que tem em comum com a RotLite o objetivo de facilitar o trabalho na hora de salvar os dados no banco local do aplicativo usando SQLite, um destes casos é o ActiveDroid. A RotLite possui alguns diferenciais cruciais para facilitar a vida do desenvolvedor.
 
 Confira algumas características da biblioteca:
 
