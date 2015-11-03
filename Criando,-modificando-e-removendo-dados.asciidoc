@@ -44,7 +44,7 @@ Para atualizar um registro salvo no banco, precisamos apenas setar os valores à
 [source,java]
 ----
     ...
-        user.put("idade", 23); //Atualizando a idade de todos os usuários que possuir 22 anos
+        user.put("idade", 23);
         if (user.update()) {
             Log.v("RotLite", "Idade do usuário atualizada! Dados do usuário: " + user.jsonString());
         }else{
