@@ -1,4 +1,4 @@
-Uma das grandes vantagens em se trabalhar com a RotLite é a facilidade em salvar e obter os dados da web, da mesma forma como é feito com os dados locais.
+Uma das grandes vantagens em se trabalhar com a RotLite é a facilidade em salvar e obter os dados na web, da mesma forma como é feito com os dados locais.
 
 *(Obs: Antes de começar a salvar os seus dados na web, leia o guia: Passo a passo para a sincronização de dados com RotLite)*
 
