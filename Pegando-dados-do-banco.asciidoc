@@ -6,7 +6,7 @@ Para começar, vamos recuperar todos os usuários do nosso banco:
 
 [source,java]
 ----
-RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext, Usuarios.class);
+RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext(), Usuarios.class);
 findUsers.findInBackground(new RotLiteCallback<Usuarios>() {
     @Override
     public void done(List<Usuarios> list) {
@@ -29,7 +29,7 @@ Você pode também utilizar o método *find(...)* que retornará seus registros 
 
 [source,java]
 ----
-RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext, Usuarios.class);
+RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext(), Usuarios.class);
     
 try {
     List usuarios = findUsers.find();
@@ -45,7 +45,7 @@ Quando houver a necessidade de limitar os dados de uma consulta ao banco, utiliz
 
 [source,java]
 ----
-RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext, Usuarios.class);
+RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext(), Usuarios.class);
 findUser.limit(10); //Limitando para no máximo 10 usuários
 findUser.limit(10, 20); //Retornará 20 registros a partir do décimo
 findUser.findInBackground(...);
@@ -57,7 +57,7 @@ Para ordenar os dados da sua consulta, utilize o método *order()* e defina a or
 
 [source,java]
 ----
-RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext, Usuarios.class);
+RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext(), Usuarios.class);
 findUsers.order("nome ASC"); //Ordenando os dados de forma ascendente. Ex: André, Antônio, Bruno, Camila...
 findUsers.order("nome DESC"); //Ordenando os dados de forma descendente. Ex: Camila, Bruno, Antônio, André...
 ----
@@ -68,7 +68,7 @@ Com o método *group()* podemos agrupar os resultados da nossa consulta ao banco
 
 [source,java]
 ----
-RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext, Usuarios.class);
+RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext(), Usuarios.class);
 findUsers.group("idade"); //Agrupando os usuários através da coluna "idade"
 ----
 
@@ -78,7 +78,7 @@ Existem momentos que precisamos ser mais específicos ao consultar os dados do n
 
 [source,java]
 ----
-RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext, Usuarios.class);
+RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext(), Usuarios.class);
 findUsers.where("idade > 20");
 ----
 
@@ -86,7 +86,7 @@ Podemos também recuperar os dados de usuários que tenham entre 20 e 40 anos:
 
 [source,java]
 ----
-RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext, Usuarios.class);
+RotLiteQuery<Usuarios> findUsers = new RotLiteQuery(getApplicationContext(), Usuarios.class);
 findUsers.where("idade >= 20 AND idade <= 40");
 ----
 
@@ -96,7 +96,7 @@ Quando você possuir o ID de um objeto específico e quiser obter todos os dados
 
 [source,java]
 ----
-RotLiteQuery<Usuarios> findUsers = new RotLiteQuery<>(this, Usuarios.class);
+RotLiteQuery<Usuarios> findUsers = new RotLiteQuery<>(getApplicationContext(), Usuarios.class);
 findUsers.getById("id-do-usuario");
 
 Usuarios usuario;
